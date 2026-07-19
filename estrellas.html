@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Un Universo para Ti ✨</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* =======================================
+           UNIVERSO PARA TI ❤️
+           PARTE 1
+        ======================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #050816, #0b1026, #140b2e, #09041d);
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* Canvas */
+        #stars {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -5;
+        }
+
+        /* Estrellas fugaces */
+        #shooting-stars {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: -4;
+        }
+
+        .shooting {
+            position: absolute;
+            width: 2px;
+            height: 120px;
+            background: linear-gradient(transparent, white);
+            transform: rotate(45deg);
+            animation: shoot 3s linear forwards;
+        }
+
+        @keyframes shoot {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(45deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(600px, 600px) rotate(45deg);
+            }
+        }
+
+        /* Luna */
+        .moon {
+            position: fixed;
+            right: 80px;
+            top: 60px;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 0 30px white, 0 0 80px rgba(255, 255, 255, .6), 0 0 140px rgba(255, 255, 255, .2);
+            z-index: -3;
+        }
+
+        /* Planetas */
+        .planet {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -2;
+            filter: blur(.3px);
+        }
+
+        .planet1 {
+            width: 120px;
+            height: 120px;
+            left: 80px;
+            bottom: 80px;
+            background: linear-gradient(135deg, #9d4edd, #5a189a);
+            box-shadow: 0 0 40px #9d4edd;
+        }
+
+        .planet1::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            width: 160px;
+            height: 25px;
+            border: 4px solid rgba(255, 255, 255, .3);
+            border-radius: 50%;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+
+        .planet2 {
+            width: 70px;
+            height: 70px;
+            right: 180px;
+            bottom: 180px;
+            background: linear-gradient(135deg, #00b4d8, #48cae4);
+            box-shadow: 0 0 25px #48cae4;
+        }
+
+        /* Encabezado */
+        header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h2 {
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            color: #ffd6ff;
+        }
+
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 85px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px white, 0 0 30px #ff4d9e;
+        }
+
+        header h1 span {
+            display: block;
+            color: #ff8fab;
+        }
+
+        header p {
+            max-width: 700px;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        /* Constelación */
+        #constellation {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .star {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 0 12px white, 0 0 30px white;
+            animation: twinkle 2s infinite alternate;
+            transition: .4s;
+        }
+
+        .star:hover {
+            transform: scale(1.8);
+            box-shadow: 0 0 20px white, 0 0 60px #fff;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: .3;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Posiciones */
+        .star:nth-child(1) {
+            top: 12%;
+            left: 18%;
+        }
+        .star:nth-child(2) {
+            top: 20%;
+            left: 40%;
+        }
+        .star:nth-child(3) {
+            top: 15%;
+            left: 70%;
+        }
+        .star:nth-child(4) {
+            top: 40%;
+            left: 30%;
+        }
+        .star:nth-child(5) {
+            top: 52%;
+            left: 60%;
+        }
+        .star:nth-child(6) {
+            top: 70%;
+            left: 18%;
+        }
+        .star:nth-child(7) {
+            top: 68%;
+            left: 45%;
+        }
+        .star:nth-child(8) {
+            top: 75%;
+            left: 75%;
+        }
+        .star:nth-child(9) {
+            top: 35%;
+            left: 82%;
+        }
+        .star:nth-child(10) {
+            top: 55%;
+            left: 10%;
+        }
+
+        /* =======================================
+           UNIVERSO PARA TI ❤️
+           PARTE 2
+        ======================================= */
+
+        /* Ventana emergente */
+        #popup {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: .4s;
+            z-index: 999;
+        }
+
+        #popup.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 450px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 25px;
+            backdrop-filter: blur(18px);
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .2);
+            box-shadow: 0 0 40px rgba(255, 255, 255, .2);
+            animation: zoom .4s;
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .card h2 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .card p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .card button {
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 17px;
+            background: #ff5ca8;
+            color: white;
+            transition: .3s;
+        }
+
+        .card button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px #ff5ca8;
+        }
+
+        /* Carta */
+        .letter {
+            width: min(900px, 90%);
+            margin: 120px auto;
+            padding: 60px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, .15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .35);
+        }
+
+        .letter h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 35px;
+            color: #ffd6ff;
+        }
+
+        .letter p {
+            font-size: 20px;
+            line-height: 2;
+            text-align: center;
+            color: #f3f3f3;
+        }
+
+        /* Sección final */
+        .final {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .final h2 {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+
+        .final h1 {
+            font-size: 48px;
+            max-width: 850px;
+            line-height: 1.5;
+            margin-bottom: 45px;
+        }
+
+        #heartButton {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 60px;
+            background: #ff4f93;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            transition: .35s;
+        }
+
+        #heartButton:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 25px #ff4f93;
+        }
+
+        /* Corazones */
+        #hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            color: #ff7ab8;
+            font-size: 25px;
+            animation: floatHeart 5s linear forwards;
+        }
+
+        @keyframes floatHeart {
+            from {
+                transform: translateY(0) scale(.6);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-110vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Botón de música */
+        #musicButton {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            background: #7b2cbf;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+            transition: .3s;
+        }
+
+        #musicButton:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 20px #7b2cbf;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #ddd;
+            font-size: 16px;
+        }
+
+        /* =======================================
+           UNIVERSO PARA TI ❤️
+           PARTE 3
+        ======================================= */
+
+        /* Líneas de la constelación */
+        #constellation::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 49.8%, rgba(255, 255, 255, .08) 50%, transparent 50.2%);
+            opacity: .15;
+            pointer-events: none;
+        }
+
+        /* Animaciones */
+        .star::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid rgba(255, 255, 255, .25);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090b18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8d5cf6;
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b28dff;
+        }
+
+        /* Selección */
+        ::selection {
+            background: #ff8ac9;
+            color: white;
+        }
+
+        /* Responsive */
+        @media(max-width:900px) {
+            header h1 {
+                font-size: 60px;
+            }
+            header p {
+                font-size: 18px;
+            }
+            .letter {
+                padding: 35px;
+            }
+            .letter h2 {
+                font-size: 34px;
+            }
+            .letter p {
+                font-size: 18px;
+            }
+            .final h1 {
+                font-size: 34px;
+            }
+            .moon {
+                width: 90px;
+                height: 90px;
+                right: 20px;
+                top: 20px;
+            }
+            .planet1 {
+                width: 80px;
+                height: 80px;
+                left: 20px;
+                bottom: 20px;
+            }
+            .planet1::after {
+                width: 110px;
+            }
+            .planet2 {
+                display: none;
+            }
+        }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 46px;
+            }
+            header h2 {
+                font-size: 20px;
+            }
+            header p {
+                font-size: 16px;
+            }
+            .letter {
+                padding: 25px;
+            }
+            .letter h2 {
+                font-size: 28px;
+            }
+            .letter p {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+            .final h1 {
+                font-size: 28px;
+            }
+            #heartButton {
+                font-size: 18px;
+                padding: 15px 28px;
+            }
+            #musicButton {
+                right: 10px;
+                bottom: 10px;
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+            .card {
+                padding: 25px;
+            }
+            .card p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <div id="shooting-stars"></div>
+
+    <div class="moon"></div>
+
+    <div class="planet planet1"></div>
+    <div class="planet planet2"></div>
+
+    <header>
+        <h2>✨ Un pequeño universo... ✨</h2>
+        <h1 id="friendName">
+            Para
+            <span> Citlali Dan. ❤️</span>
+        </h1>
+        <p>
+            Cada estrella representa algo bonito que pienso de ti.
+            Haz clic sobre ellas para descubrirlo.
+        </p>
+    </header>
+
+    <section id="constellation">
+        <div class="star" data-message="✨ Gracias por aparecer en mi vida."></div>
+        <div class="star" data-message="🌸 Tu sonrisa ilumina cualquier lugar."></div>
+        <div class="star" data-message="💜 Siempre sabes cómo alegrar mi día."></div>
+        <div class="star" data-message="🌙 Nunca cambies tu forma de ser."></div>
+        <div class="star" data-message="⭐ Eres una persona increíble."></div>
+        <div class="star" data-message="🌷 Gracias por escucharme siempre."></div>
+        <div class="star" data-message="☁️ Contigo todo es más bonito."></div>
+        <div class="star" data-message="💖 Espero que esta amistad dure muchos años."></div>
+        <div class="star" data-message="🌠 Nunca olvides lo especial que eres."></div>
+        <div class="star" data-message="❤️ Gracias por existir."></div>
+    </section>
+
+    <div id="popup">
+        <div class="card">
+            <h2>⭐</h2>
+            <p id="message"></p>
+            <button id="close">Cerrar</button>
+        </div>
+    </div>
+
+    <section class="letter">
+        <h2>💌 Una Carta Para Ti</h2>
+        <p>
+            No importa cuántas personas existan en este enorme universo.
+            Siempre habrá una estrella que me recuerde a ti.
+            Gracias por cada risa,
+            por cada momento,
+            por cada conversación.
+            Quizá este detalle sea pequeño...
+            pero está hecho con mucho cariño.
+            ✨ Nunca dejes de brillar. ✨
+        </p>
+    </section>
+
+    <section class="final">
+        <h2>🌌</h2>
+        <h1>
+            Hay millones de estrellas...
+            pero ninguna tan especial como tú.
+        </h1>
+        <button id="heartButton">
+            Haz clic aquí ❤️
+        </button>
+    </section>
+
+    <div id="hearts"></div>
+
+    <button id="musicButton">
+        🎵 Música
+    </button>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <footer>
+        Hecho con mucho cariño ❤️
+    </footer>
+
+    <script>
+        /* ======================================
+           UNIVERSO PARA TI ❤️
+           PARTE 1 - JavaScript
+        ====================================== */
+
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        function createStars() {
+            stars = [];
+            for (let i = 0; i < 300; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 0.3,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.02 + 0.003
+                });
+            }
+        }
+
+        createStars();
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const star of stars) {
+                star.alpha += star.speed;
+                if (star.alpha >= 1 || star.alpha <= 0) {
+                    star.speed *= -1;
+                }
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(drawStars);
+        }
+
+        drawStars();
+
+        /* ===========================
+              ESTRELLAS FUGACES
+        =========================== */
+
+        const shootingContainer = document.getElementById("shooting-stars");
+
+        function shootingStar() {
+            const star = document.createElement("div");
+            star.className = "shooting";
+            star.style.left = Math.random() * window.innerWidth + "px";
+            star.style.top = Math.random() * 200 + "px";
+            shootingContainer.appendChild(star);
+            setTimeout(() => {
+                star.remove();
+            }, 3000);
+        }
+
+        setInterval(shootingStar, 3500);
+
+        /* ===========================
+              POPUP
+        =========================== */
+
+        const popup = document.getElementById("popup");
+        const message = document.getElementById("message");
+        const closeBtn = document.getElementById("close");
+        const starsClick = document.querySelectorAll(".star");
+
+        starsClick.forEach(star => {
+            star.addEventListener("click", () => {
+                message.innerText = star.dataset.message;
+                popup.classList.add("show");
+            });
+        });
+
+        closeBtn.addEventListener("click", () => {
+            popup.classList.remove("show");
+        });
+
+        popup.addEventListener("click", (e) => {
+            if (e.target === popup) {
+                popup.classList.remove("show");
+            }
+        });
+
+        /* ======================================
+           UNIVERSO PARA TI ❤️
+           PARTE 2 - JavaScript
+        ====================================== */
+
+        /* ===========================
+              LLUVIA DE CORAZONES
+        =========================== */
+
+        const heartButton = document.getElementById("heartButton");
+        const heartsContainer = document.getElementById("hearts");
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+            heartsContainer.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        heartButton.addEventListener("click", () => {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 100);
+            }
+        });
+
+        /* ===========================
+              MÚSICA
+        =========================== */
+
+        const music = document.getElementById("music");
+        const musicButton = document.getElementById("musicButton");
+        let playing = false;
+
+        musicButton.addEventListener("click", () => {
+            if (!playing) {
+                music.play();
+                musicButton.innerHTML = "⏸️ Pausar";
+                playing = true;
+            } else {
+                music.pause();
+                musicButton.innerHTML = "🎵 Música";
+                playing = false;
+            }
+        });
+
+        /* ===========================
+              EFECTO EXTRA
+        =========================== */
+
+        const allStars = document.querySelectorAll(".star");
+
+        allStars.forEach(star => {
+            star.addEventListener("mouseenter", () => {
+                star.style.transform = "scale(2)";
+            });
+            star.addEventListener("mouseleave", () => {
+                star.style.transform = "scale(1)";
+            });
+        });
+
+        /* ===========================
+              MENSAJE ESPECIAL
+        =========================== */
+
+        setTimeout(() => {
+            const welcome = document.createElement("div");
+            welcome.innerHTML = `✨ Bienvenida a este pequeño universo ✨`;
+            welcome.style.position = "fixed";
+            welcome.style.top = "20px";
+            welcome.style.left = "50%";
+            welcome.style.transform = "translateX(-50%)";
+            welcome.style.padding = "15px 25px";
+            welcome.style.background = "rgba(255,255,255,.15)";
+            welcome.style.backdropFilter = "blur(10px)";
+            welcome.style.borderRadius = "20px";
+            welcome.style.color = "white";
+            welcome.style.zIndex = "9999";
+            document.body.appendChild(welcome);
+            setTimeout(() => {
+                welcome.remove();
+            }, 5000);
+        }, 1000);
+
+        /* ===========================
+              DESTELLOS ALEATORIOS
+        =========================== */
+
+        setInterval(() => {
+            const randomStar = allStars[Math.floor(Math.random() * allStars.length)];
+            randomStar.animate([{
+                transform: "scale(1)"
+            }, {
+                transform: "scale(2.2)"
+            }, {
+                transform: "scale(1)"
+            }], {
+                duration: 1000
+            });
+        }, 2000);
+
+        console.log("✨ Universo cargado correctamente ✨");
+    </script>
+
+</body>
+</html>
